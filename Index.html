@@ -1,38 +1,773 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Absensi Standarisasi, Tashih & Metodologi</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
-<style>
-:root{--green:#075e54;--deep:#06483f;--mint:#e7f5ef;--gold:#d6ad58;--ink:#172b28;--muted:#6b7d78;--line:#e1ebe6;--cream:#fbfaf4}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 8%,#e3f2e9 0,transparent 30%),radial-gradient(circle at 92% 85%,#f5ebd4 0,transparent 27%),var(--cream);font-family:'DM Sans',sans-serif;color:var(--ink);padding:24px 15px}
-.shell{max-width:820px;margin:auto}.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#06483f,#0c7565);color:white;border-radius:25px;padding:28px 28px 25px;margin-bottom:18px;box-shadow:0 16px 36px #06483f24}
-.hero:before,.hero:after{content:"۞";position:absolute;color:#ffffff12;font-size:160px;line-height:1}.hero:before{right:5px;top:-58px}.hero:after{left:35%;bottom:-105px;font-size:210px}
-.hero-inner{position:relative;z-index:1}.topline{display:flex;align-items:center;gap:9px;color:#d7eee4;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.ornament{color:#e5c477;font-size:21px}.hero h1{font-size:clamp(22px,4vw,32px);line-height:1.2;margin:12px 0 8px;max-width:600px}.arabic{font-family:Amiri,serif;color:#e7ca87;font-size:25px;margin-top:8px}.hero p{color:#d6e9e1;margin:0;font-size:13px}
-.card{background:#fff;border:1px solid #e8eee9;border-radius:22px;padding:clamp(19px,4vw,30px);box-shadow:0 10px 30px #143e2a0b;margin-bottom:16px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#9a7834;text-transform:uppercase}.heading{font-size:22px;color:var(--deep);margin:7px 0 5px}.sub{font-size:13px;color:var(--muted);line-height:1.6}.field{margin:22px 0 14px}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:8px}.field input{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:15px 16px;font-size:16px;outline:0;background:#fcfdfb}.field input:focus{border-color:#16816e;box-shadow:0 0 0 4px #16816e16}.hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px}.btn{border:0;border-radius:13px;padding:14px 18px;font:700 14px 'DM Sans';cursor:pointer;transition:.2s}.btn:active{transform:scale(.99)}.primary{background:linear-gradient(120deg,#087565,#07594f);color:#fff;box-shadow:0 7px 15px #075e5425}.primary:hover{filter:brightness(1.07)}.outline{background:white;border:1px solid #b7d4c8;color:var(--deep)}.danger{background:#fff7f5;border:1px solid #f1d1c9;color:#a33e31}.wide{width:100%}.hidden{display:none!important}.alert{border-radius:12px;padding:12px 14px;font-size:13px;margin:14px 0;line-height:1.5}.error{background:#fff0ed;color:#a33e31;border:1px solid #f5d0c8}.success{background:#eaf7ef;color:#17663d;border:1px solid #cce9d5}.userbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#f1f8f3;border:1px solid #d8eade;border-radius:15px;padding:14px 16px;margin:18px 0}.user-name{font-weight:800;color:var(--deep)}.user-inst{font-size:12px;color:var(--muted);margin-top:3px}.tag{background:#e3f1e8;color:#12604f;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:800}.section-row{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:20px 0 12px}.section-row h3{font-size:15px;color:var(--deep);margin:0}.section-row span{font-size:11px;color:var(--muted)}.meetings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:17px}.meeting{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff;min-height:104px}.meeting .no{font-size:11px;font-weight:800;color:#987638}.meeting .date{font-size:12px;font-weight:700;margin:6px 0 9px;line-height:1.4}.pill{display:inline-block;border-radius:99px;padding:4px 7px;font-size:9px;font-weight:800}.today{background:#eaf6f0;border-color:#1b8a70;cursor:pointer}.today .pill{background:#0b725f;color:white}.selected{box-shadow:0 0 0 2px #0b725f;background:#e6f5ee}.attended{background:#eff9f1;border-color:#b8dfc3}.attended .pill{background:#d5efdc;color:#17633b}.missed .pill{background:#fce9e6;color:#a33e31}.upcoming .pill{background:#fbf2dc;color:#89651f}.meeting.disabled{opacity:.7}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}.stat{background:#f1f8f3;border:1px solid #dcebe0;border-radius:14px;padding:15px 10px;text-align:center}.stat strong{display:block;font-size:23px;color:var(--deep)}.stat span{font-size:11px;color:var(--muted)}.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{border-collapse:collapse;width:100%;font-size:12px;min-width:440px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{background:#eff7f1;color:var(--deep)}tr:last-child td{border:0}.empty{text-align:center;color:var(--muted);padding:24px}.footer{text-align:center;color:#8a9992;font-size:11px;padding:12px 0 24px}
-@media(max-width:560px){body{padding:13px 10px}.hero{padding:23px 20px;border-radius:20px}.meetings{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:12px 5px}.stat strong{font-size:19px}.stat span{font-size:10px}}
-</style></head>
-<body><main class="shell">
-<header class="hero"><div class="hero-inner"><div class="topline"><span class="ornament">۞</span> Presensi resmi peserta</div><h1>Standarisasi, Tashih,<br>dan Metodologi</h1><p>Catat kehadiran dengan mudah, tertib, dan transparan.</p><div class="arabic">طَلَبُ الْعِلْمِ فَرِيضَةٌ</div></div></header>
-<section id="loginPage" class="card"><div class="eyebrow">Ahlan wa sahlan</div><h2 class="heading">Selamat datang!</h2><p class="sub">Silakan masuk menggunakan username yang telah ditentukan untuk mengisi presensi kegiatan.</p><div id="loginError" class="alert error hidden"></div><form id="loginForm"><div class="field"><label for="username">Username peserta</label><input id="username" type="text" placeholder="Contoh: roikhatul" autocomplete="off" required><div class="hint">Username menggunakan nama awal peserta. Untuk nama awal yang sama, gunakan kata kedua: <b>afrudi</b> atau <b>rozikin</b>.</div></div><button class="btn primary wide" type="submit">Masuk ke Presensi&nbsp; →</button></form></section>
-<section id="attendancePage" class="card hidden"><div class="eyebrow">Portal peserta</div><h2 class="heading">Daftar Pertemuan</h2><p class="sub" id="todayText"></p><div class="userbar"><div><div class="user-name" id="userName"></div><div class="user-inst" id="userInst"></div></div><span class="tag" id="userTag"></span></div><div id="attMessage" class="alert hidden"></div><div class="section-row"><h3>Pilih sesi hari ini</h3><span>24 pertemuan</span></div><div id="meetings" class="meetings"></div><button id="saveBtn" class="btn primary wide" disabled>Pilih pertemuan hari ini untuk hadir</button><div class="nav"><button id="historyBtn" class="btn outline">Lihat riwayat</button><button class="btn danger" onclick="logout()">Keluar / Ganti akun</button></div></section>
-<section id="historyPage" class="card hidden"><div class="eyebrow">Rekap presensi pribadi</div><h2 class="heading">Riwayat Kehadiran</h2><p class="sub" id="historyInfo"></p><div class="stats"><div class="stat"><strong>24</strong><span>Total sesi</span></div><div class="stat"><strong id="present">0/24</strong><span id="percent">Hadir (0%)</span></div><div class="stat"><strong id="remaining">24</strong><span>Belum tercatat</span></div></div><div class="tablewrap"><table><thead><tr><th>Pertemuan</th><th>Tanggal</th><th>Waktu absen</th></tr></thead><tbody id="historyBody"></tbody></table></div><div class="nav"><button id="backBtn" class="btn outline">Kembali ke presensi</button><button class="btn danger" onclick="logout()">Keluar / Ganti akun</button></div></section>
-<footer class="footer">Dikelola untuk kegiatan Standarisasi, Tashih, dan Metodologi · بِسْمِ اللَّهِ</footer></main>
-<script>
-const $=id=>document.getElementById(id);let user=null,meetings=[],attendance={},selected=null;
-const fmt=iso=>new Date(iso+'T00:00:00+07:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
-function show(id){['loginPage','attendancePage','historyPage'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
-function message(el,msg,type){el.textContent=msg;el.className='alert '+type}
-function loginError(msg){message($('loginError'),msg,'error')}
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();$('loginError').classList.add('hidden');google.script.run.withSuccessHandler(data=>{user=data;meetings=data.meetings;attendance=data.attendance||{};renderAttendance();show('attendancePage')}).withFailureHandler(err=>loginError(err.message||String(err))).login($('username').value)});
-function renderAttendance(){selected=null;$('userName').textContent=user.name;$('userInst').textContent=user.institution;$('userTag').textContent='@'+user.username;$('todayText').textContent='Hari ini: '+fmt(today());$('attMessage').classList.add('hidden');$('saveBtn').disabled=true;$('saveBtn').textContent='Pilih pertemuan hari ini untuk hadir';$('meetings').innerHTML='';const t=today();
-meetings.forEach(m=>{const done=!!attendance[m.id],isToday=m.date===t,past=m.date<t;const el=document.createElement('div');el.className='meeting '+(done?'attended':isToday?'today':past?'missed disabled':'upcoming disabled');let status=done?'Sudah hadir':isToday?'Hari ini · Dibuka':past?'Terlewat / ditutup':'Belum dibuka';el.innerHTML=`<div class="no">PERTEMUAN ${m.id}</div><div class="date">${fmt(m.date)}</div><span class="pill">${status}</span>`;if(isToday&&!done)el.addEventListener('click',()=>{document.querySelectorAll('.meeting.selected').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');selected=m.id;$('saveBtn').disabled=false;$('saveBtn').textContent='Simpan kehadiran · Pertemuan '+m.id});$('meetings').appendChild(el)})}
-$('saveBtn').addEventListener('click',()=>{if(!user||!selected)return;const id=selected;$('saveBtn').disabled=true;$('saveBtn').textContent='Menyimpan...';google.script.run.withSuccessHandler(r=>{attendance=r.attendance;renderAttendance();message($('attMessage'),'Alhamdulillah, kehadiran Pertemuan '+id+' berhasil disimpan pada '+r.time+'.','success')}).withFailureHandler(err=>{message($('attMessage'),err.message||String(err),'error');$('saveBtn').disabled=false}).submitAttendance(user.username,id)});
-$('historyBtn').onclick=()=>{renderHistory();show('historyPage')};$('backBtn').onclick=()=>{renderAttendance();show('attendancePage')};
-function renderHistory(){$('historyInfo').textContent=user.name+' · '+user.institution;const rows=meetings.filter(m=>attendance[m.id]);const n=rows.length;$('present').textContent=n+'/24';$('percent').textContent='Hadir ('+Math.round(n/24*100)+'%)';$('remaining').textContent=24-n;$('historyBody').innerHTML='';if(!n){$('historyBody').innerHTML='<tr><td colspan="3" class="empty">Belum ada riwayat kehadiran yang tercatat.</td></tr>';return}rows.forEach(m=>{const tr=document.createElement('tr');[ 'Pertemuan '+m.id,fmt(m.date),attendance[m.id] ].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('historyBody').appendChild(tr)})}
-function logout(){user=null;attendance={};selected=null;$('username').value='';$('loginError').classList.add('hidden');show('loginPage')}
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absensi - Standarisasi, Tashih, dan Metodologi</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.08);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 22px;
+      color: var(--primary-dark);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Form Login */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .alert {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg);
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border: 1.5px solid #fecaca;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-bg);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* User Info Bar */
+    .user-box {
+      background: var(--bg);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .user-name {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--primary-dark);
+    }
+
+    .user-inst {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Meeting Grid */
+    .meetings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meeting-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .meeting-item.today {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .meeting-item.selected {
+      border-color: var(--primary-dark);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.25);
+    }
+
+    .meeting-item.attended {
+      border-color: #86efac;
+      background: var(--success-bg);
+      cursor: default;
+    }
+
+    .meeting-item.disabled {
+      background: #f8fafc;
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .meeting-no {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .meeting-date {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .pill-today { background: var(--primary); color: #fff; }
+    .pill-attended { background: var(--success); color: #fff; }
+    .pill-missed { background: var(--danger-bg); color: var(--danger); }
+    .pill-upcoming { background: var(--warning-bg); color: var(--warning); }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 12px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 18px; }
+      .nav-bar { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- ================= HALAMAN 1: LOGIN ================= -->
+    <section id="page-login" class="card">
+      <div class="header">
+        <span class="badge">Presensi Kegiatan</span>
+        <h1>Standarisasi, Tashih, dan Metodologi</h1>
+        <p class="subtitle" id="login-today-text"></p>
+      </div>
+
+      <div id="login-error" class="alert alert-error hidden"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username-input">Masukkan Username Peserta</label>
+          <input
+            type="text"
+            id="username-input"
+            placeholder="Contoh: roikhatul"
+            autocomplete="off"
+            required
+          />
+          <p class="hint">
+            *Username diambil dari kata pertama nama lengkap (tanpa password).<br />
+            *Jika ada nama awal kembar (Achmad), gunakan kata kedua: <b>afrudi</b> atau <b>rozikin</b>.
+          </p>
+        </div>
+        <button type="submit" class="btn btn-primary">Masuk</button>
+      </form>
+    </section>
+
+    <!-- ================= HALAMAN 2: PRESENSI ================= -->
+    <section id="page-attendance" class="card hidden">
+      <div class="header">
+        <span class="badge">Isi Kehadiran</span>
+        <h1>Daftar Pertemuan (24 Sesi)</h1>
+        <p class="subtitle" id="att-today-text"></p>
+      </div>
+
+      <div class="user-box">
+        <div>
+          <div class="user-name" id="att-user-name"></div>
+          <div class="user-inst" id="att-user-inst"></div>
+        </div>
+        <span class="badge" style="margin:0;">Username: <span id="att-username"></span></span>
+      </div>
+
+      <div id="att-message" class="alert hidden"></div>
+
+      <div id="meetings-grid" class="meetings-grid"></div>
+
+      <button id="btn-save-attendance" class="btn btn-primary" disabled>
+        Pilih Pertemuan Hari Ini untuk Hadir
+      </button>
+
+      <div class="nav-bar">
+        <button id="btn-to-history" class="btn btn-outline">Lihat Riwayat Kehadiran</button>
+        <button id="btn-logout-1" class="btn btn-danger-outline">Keluar / Ganti Akun</button>
+      </div>
+    </section>
+
+    <!-- ================= HALAMAN 3: RIWAYAT ================= -->
+    <section id="page-history" class="card hidden">
+      <div class="header">
+        <span class="badge">Rekap Presensi</span>
+        <h1>Riwayat Kehadiran</h1>
+        <p class="subtitle" id="hist-user-info"></p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">24</div>
+          <div class="stat-label">Total Pertemuan</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-present">0</div>
+          <div class="stat-label" id="stat-percent">Hadir (0%)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-remaining">24</div>
+          <div class="stat-label">Belum / Tidak Hadir</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pertemuan</th>
+              <th>Tanggal</th>
+              <th>Waktu Absen</th>
+            </tr>
+          </thead>
+          <tbody id="history-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="nav-bar">
+        <button id="btn-to-attendance" class="btn btn-outline">Kembali ke Presensi</button>
+        <button id="btn-logout-2" class="btn btn-danger-outline">Keluar / Ganti Akun</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA PESERTA (20 Peserta Valid)
+    //    Anda dapat menambah/mengubah data peserta langsung di array di bawah ini.
+    // =========================================================================
+    const PARTICIPANTS = [
+      { username: "roikhatul", name: "Roikhatul Jannah", institution: "Mandiri" },
+      { username: "sabrina", name: "Sabrina Awwaliyah", institution: "Mandiri" },
+      { username: "nabila", name: "Nabila Syakira Suryani", institution: "Mandiri" },
+      { username: "chilyatun", name: "Chilyatun Nafis, S. H", institution: "Alfalah Darussalam" },
+      { username: "ziana", name: "Ziana Khumaidah", institution: "Mandiri" },
+      { username: "dewi", name: "Dewi Zulaicho, S.Ag", institution: "TPQ Al Ikhlas" },
+      { username: "zain", name: "Zain Ali Mughni, S.Ag", institution: "LPFDT" },
+      { username: "inas", name: "Inas Kusmaningsih, S.Pd", institution: "Mandiri" },
+      { username: "erica", name: "Erica Syafitri Maulida Mustofa S.Ag", institution: "SD AL FALAH DARUSSALAM" },
+      { username: "nenis", name: "Nenis Sabrina, S.Hum", institution: "Mandiri" },
+      { username: "surya", name: "Surya Syaputra", institution: "Mandiri" },
+      { username: "afrudi", name: "Achmad Afrudi Hidayatullah, S. H", institution: "Al Falah Darussalam" },
+      { username: "safna", name: "Safna Lailiya Rahma", institution: "Mandiri" },
+      { username: "fajar", name: "Fajar Bachtiar", institution: "Mandiri" },
+      { username: "nur", name: "Nur Laili Nanda Asita", institution: "TPQ AL-AZZAH" },
+      { username: "fatmawati", name: "Fatmawati", institution: "Mandiri" },
+      { username: "yuyun", name: "Yuyun Fitriyah", institution: "Mandiri" },
+      { username: "saidatul", name: "Saidatul Alfi Dela", institution: "TPQ Al-Hibah" },
+      { username: "rofiatun", name: "Rofiatun Ni'mah", institution: "Mandiri" },
+      { username: "rozikin", name: "Achmad Rozikin, S.PD", institution: "Mandiri" }
+    ];
+
+    // =========================================================================
+    // 2. JADWAL 24 PERTEMUAN (Format: YYYY-MM-DD)
+    //    Anda dapat mengubah tanggal di bawah ini jika ada perubahan jadwal.
+    // =========================================================================
+    const MEETINGS = [
+      { id: 1,  date: "2027-01-09" },
+      { id: 2,  date: "2027-01-10" },
+      { id: 3,  date: "2027-01-16" },
+      { id: 4,  date: "2027-01-17" },
+      { id: 5,  date: "2027-01-23" },
+      { id: 6,  date: "2027-01-24" },
+      { id: 7,  date: "2027-01-30" },
+      { id: 8,  date: "2027-01-31" },
+      { id: 9,  date: "2027-02-06" },
+      { id: 10, date: "2027-02-07" },
+      { id: 11, date: "2027-02-13" },
+      { id: 12, date: "2027-02-14" },
+      { id: 13, date: "2027-02-20" },
+      { id: 14, date: "2027-02-21" },
+      { id: 15, date: "2027-02-27" },
+      { id: 16, date: "2027-02-28" },
+      { id: 17, date: "2027-04-03" },
+      { id: 18, date: "2027-04-04" },
+      { id: 19, date: "2027-04-10" },
+      { id: 20, date: "2027-04-11" },
+      { id: 21, date: "2027-04-17" },
+      { id: 22, date: "2027-04-18" },
+      { id: 23, date: "2027-04-24" },
+      { id: 24, date: "2027-04-25" }
+    ];
+
+    const STORAGE_KEY = "absensi_stm_2027_data";
+    let currentUser = null;
+    let selectedMeetingId = null;
+
+    // =========================================================================
+    // 3. HELPER TANGGAL & PENYIMPANAN (localStorage)
+    // =========================================================================
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDateID(isoDate) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      return dateObj.toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function loadAllAttendance() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAllAttendance(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getUserAttendance(username) {
+      const all = loadAllAttendance();
+      return all[username] || {}; // format: { meetingId: "timestamp string" }
+    }
+
+    // =========================================================================
+    // 4. NAVIGASI HALAMAN
+    // =========================================================================
+    const pageLogin = document.getElementById("page-login");
+    const pageAttendance = document.getElementById("page-attendance");
+    const pageHistory = document.getElementById("page-history");
+
+    function showPage(page) {
+      pageLogin.classList.add("hidden");
+      pageAttendance.classList.add("hidden");
+      pageHistory.classList.add("hidden");
+      page.classList.remove("hidden");
+    }
+
+    // Tampilkan tanggal hari ini di header
+    const todayISO = getTodayISO();
+    const todayFormatted = `Hari ini: ${formatDateID(todayISO)}`;
+    document.getElementById("login-today-text").textContent = todayFormatted;
+    document.getElementById("att-today-text").textContent = todayFormatted;
+
+    // =========================================================================
+    // 5. LOGIKA HALAMAN LOGIN
+    // =========================================================================
+    const loginForm = document.getElementById("login-form");
+    const usernameInput = document.getElementById("username-input");
+    const loginError = document.getElementById("login-error");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inputVal = usernameInput.value.trim().toLowerCase();
+      const found = PARTICIPANTS.find((p) => p.username === inputVal);
+
+      if (!found) {
+        loginError.textContent = `Username "${usernameInput.value.trim()}" tidak ditemukan. Pastikan ejaan benar (tanpa spasi).`;
+        loginError.classList.remove("hidden");
+        return;
+      }
+
+      loginError.classList.add("hidden");
+      currentUser = found;
+      selectedMeetingId = null;
+      renderAttendancePage();
+      showPage(pageAttendance);
+    });
+
+    // =========================================================================
+    // 6. LOGIKA HALAMAN PRESENSI
+    // =========================================================================
+    const meetingsGrid = document.getElementById("meetings-grid");
+    const btnSave = document.getElementById("btn-save-attendance");
+    const attMessage = document.getElementById("att-message");
+
+    function showAttMessage(text, type = "success") {
+      attMessage.textContent = text;
+      attMessage.className = `alert ${type === "success" ? "alert-success" : "alert-error"}`;
+      attMessage.classList.remove("hidden");
+    }
+
+    function renderAttendancePage() {
+      document.getElementById("att-user-name").textContent = currentUser.name;
+      document.getElementById("att-user-inst").textContent = currentUser.institution;
+      document.getElementById("att-username").textContent = currentUser.username;
+      attMessage.classList.add("hidden");
+
+      const userAtt = getUserAttendance(currentUser.username);
+      const todayStr = getTodayISO();
+      meetingsGrid.innerHTML = "";
+      selectedMeetingId = null;
+      btnSave.disabled = true;
+      btnSave.textContent = "Pilih Pertemuan Hari Ini untuk Hadir";
+
+      MEETINGS.forEach((m) => {
+        const isAttended = Boolean(userAtt[m.id]);
+        const isToday = m.date === todayStr;
+        const isPast = m.date < todayStr;
+
+        const item = document.createElement("div");
+        item.className = "meeting-item";
+
+        let statusHTML = "";
+        let clickable = false;
+
+        if (isAttended) {
+          item.classList.add("attended");
+          statusHTML = `<span class="status-pill pill-attended">Sudah Hadir</span>`;
+        } else if (isToday) {
+          item.classList.add("today");
+          statusHTML = `<span class="status-pill pill-today">Hari Ini (Dibuka)</span>`;
+          clickable = true;
+        } else if (isPast) {
+          item.classList.add("disabled");
+          statusHTML = `<span class="status-pill pill-missed">Terlewat / Ditutup</span>`;
+        } else {
+          item.classList.add("disabled");
+          statusHTML = `<span class="status-pill pill-upcoming">Belum Dibuka</span>`;
+        }
+
+        item.innerHTML = `
+          <div class="meeting-no">Pertemuan ${m.id}</div>
+          <div class="meeting-date">${formatDateID(m.date)}</div>
+          ${statusHTML}
+        `;
+
+        if (clickable) {
+          item.addEventListener("click", () => {
+            document.querySelectorAll(".meeting-item.selected").forEach((el) => el.classList.remove("selected"));
+            item.classList.add("selected");
+            selectedMeetingId = m.id;
+            btnSave.disabled = false;
+            btnSave.textContent = `Simpan Kehadiran (Pertemuan ${m.id})`;
+          });
+        }
+
+        meetingsGrid.appendChild(item);
+      });
+    }
+
+    btnSave.addEventListener("click", () => {
+      if (!currentUser || !selectedMeetingId) return;
+
+      const meeting = MEETINGS.find((m) => m.id === selectedMeetingId);
+      const todayStr = getTodayISO();
+
+      // Validasi ulang tanggal agar tidak bisa mengisi hari yang tidak sesuai
+      if (!meeting || meeting.date !== todayStr) {
+        showAttMessage("Absensi hanya dapat diisi pada tanggal pertemuan hari ini.", "error");
+        return;
+      }
+
+      const allData = loadAllAttendance();
+      if (!allData[currentUser.username]) {
+        allData[currentUser.username] = {};
+      }
+
+      const nowTime = new Date().toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+
+      allData[currentUser.username][selectedMeetingId] = `${nowTime} WIB`;
+      saveAllAttendance(allData);
+
+      renderAttendancePage();
+      showAttMessage(`Alhamdulillah, kehadiran Anda pada Pertemuan ${meeting.id} berhasil disimpan (${nowTime} WIB).`, "success");
+    });
+
+    // =========================================================================
+    // 7. LOGIKA HALAMAN RIWAYAT
+    // =========================================================================
+    function renderHistoryPage() {
+      document.getElementById("hist-user-info").textContent =
+        `${currentUser.name} • ${currentUser.institution}`;
+
+      const userAtt = getUserAttendance(currentUser.username);
+      const attendedMeetings = MEETINGS.filter((m) => Boolean(userAtt[m.id]));
+      const totalPresent = attendedMeetings.length;
+      const totalAll = MEETINGS.length;
+      const percent = Math.round((totalPresent / totalAll) * 100);
+
+      document.getElementById("stat-present").textContent = `${totalPresent} / ${totalAll}`;
+      document.getElementById("stat-percent").textContent = `Hadir (${percent}%)`;
+      document.getElementById("stat-remaining").textContent = totalAll - totalPresent;
+
+      const tbody = document.getElementById("history-table-body");
+      tbody.innerHTML = "";
+
+      if (attendedMeetings.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="3" class="empty-state">Belum ada riwayat kehadiran yang tercatat.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      attendedMeetings.forEach((m) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>Pertemuan ${m.id}</strong></td>
+          <td>${formatDateID(m.date)}</td>
+          <td>${userAtt[m.id]}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
+    // 8. EVENT TOMBOL NAVIGASI
+    // =========================================================================
+    document.getElementById("btn-to-history").addEventListener("click", () => {
+      renderHistoryPage();
+      showPage(pageHistory);
+    });
+
+    document.getElementById("btn-to-attendance").addEventListener("click", () => {
+      renderAttendancePage();
+      showPage(pageAttendance);
+    });
+
+    function logout() {
+      currentUser = null;
+      selectedMeetingId = null;
+      usernameInput.value = "";
+      loginError.classList.add("hidden");
+      showPage(pageLogin);
+    }
+
+    document.getElementById("btn-logout-1").addEventListener("click", logout);
+    document.getElementById("btn-logout-2").addEventListener("click", logout);
+  </script>
+</body>
+</html>
